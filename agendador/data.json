@@ -1,0 +1,69 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "name": "Corte de Cabelo Femenino",
+      "price": "R$ 60,00",
+      "duration": "30 min",
+      "description": "Visagista",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2740c077-38b0-40db-a46b-86d5e15b6164.png",
+      "professionals": ["Karina", "Talita"]
+    },
+    {
+      "id": 3,
+      "name": "Manicure e Pedicure",
+      "price": "R$ 70,00",
+      "duration": "60 min",
+      "description": "Unhas perfeitas e relaxantes",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8080018c-e2df-4437-8ec0-7d0ef3294f48.png",
+      "professionals": ["Luma", "Luisa"]
+    },
+    {
+      "id": 4,
+      "name": "Coloração Completa",
+      "price": "R$ 120,00",
+      "duration": "90 min",
+      "description": "Transforme seu visual com cores vibrantes",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b3319dba-3bd6-42bb-b363-916a2785edcd.png",
+      "professionals": ["Ana", "Maria"]
+    },
+    {
+      "id": 5,
+      "name": "Hidratação Capilar",
+      "price": "R$ 60,00",
+      "duration": "30 min",
+      "description": "Cabelos saudáveis e brilhantes",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/97217398-116f-44ca-929f-24f2fb57d9b5.png",
+      "professionals": ["Carlos", "João", "Luisa"]
+    },
+    {
+      "id": 6,
+      "name": "Limpeza de Pele",
+      "price": "R$ 80,00",
+      "duration": "45 min",
+      "description": "Tratamento facial rejuvenescedor",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/23453429-adbb-4461-9d3e-6d93c482b53d.png",
+      "professionals": ["Maria", "Luisa"]
+    }
+  ],
+  "professionals": [
+    {
+      "name": "Karina",
+      "specialties": "Visagista",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8efa6ec6-fdac-4db4-9bcb-bacedc17adfb.png",
+      "bio": "Especialista em cortes femininos e colorações."
+    },
+    {
+      "name": "Talita",
+      "specialties": "Visagista",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1797764c-7c4c-4524-a5b9-e628d2e56c3b.png",
+      "bio": "Profissional experiente em cortes masculinos e hidratações."
+    },
+    {
+      "name": "Luma",
+      "specialties": "Manicure e Pedicure",
+      "image": "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ebf16443-42ed-41b8-9f33-6df8f7b56937.png",
+      "bio": "Mestre em cuidados com unhas e pele."
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Salão de Beleza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fbb6ce 0%, #f8fafc 100%);
+            min-height: 100vh;
+        }
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .hero {
+            background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3d3d3615-b882-4c8e-9391-8432341438cb.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .modal-overlay {
+            display: none;
+            background: rgba(0,0,0,0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+        .modal-show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <header class="hero h-64 flex items-center justify-center text-white text-center">
+        <div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Salão de Beleza Elegante</h1>
+            <p class="text-xl">Agende seus serviços com facilidade e luxo</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        <section id="services" class="mb-10">
+            <h2 class="text-3xl font-semibold text-center mb-8">Nossos Serviços</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="servicesList">
+                <!-- Serviços carregados dinamicamente -->
+            </div>
+        </section>
+
+        <section id="professionals" class="mb-10">
+            <h2 class="text-3xl font-semibold text-center mb-8">Nossa Equipe de Profissionais</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="professionalsList">
+                <!-- Profissionais carregados dinamicamente -->
+            </div>
+        </section>
+
+        <section id="scheduleSection" class="bg-white rounded-lg shadow-lg p-6 mb-10">
+            <h2 class="text-3xl font-semibold text-center mb-6">Agendar Serviço</h2>
+            <form id="scheduleForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Serviço:</label>
+                    <select id="serviceSelect" class="w-full p-3 border rounded-md" required>
+                        <option value="">Selecione um serviço</option>
+                        <!-- Opções carregadas dinamicamente -->
+                    </select>
+                </div>
+                <!-- No formulário, altere o select do profissional para: -->
+<div>
+    <label class="block text-sm font-medium mb-2">Profissional:</label>
+    <select id="professionalSelect" class="w-full p-3 border rounded-md" required>
+        <option class="k-cor" value="">Karina</option>
+        <option class="t-cor" value="">Talita</option>
+        <option class="l-cor" value="">Luma</option>
+        <!-- Opções carregadas dinamicamente -->
+    </select>
+</div>
+<style>
+    .k-cor{
+        color: #d47fd4;
+        font-weight: bolder;
+    }
+    .t-cor{
+        color: brown;
+        font-weight: bolder;
+    }
+    .l-cor{
+        color: #00802b;
+        font-weight: bolder;
+    }
+</style>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Data:</label>
+                    <input type="date" id="appointmentDate" class="w-full p-3 border rounded-md" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Hora de inicio:</label>
+                    <input type="time" id="appointmentTime" class="w-full p-3 border rounded-md" required>
+                </div>
+                <button type="submit" class="w-full bg-pink-500 text-white p-3 rounded-md hover:bg-pink-600 transition">Agendar</button>
+            </form>
+        </section>
+
+        <section id="appointments" class="mb-10">
+            <h2 class="text-3xl font-semibold text-center mb-8">Meus Agendamentos</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <ul id="appointmentsList" class="space-y-4">
+                    <!-- Agendamentos carregados dinamicamente -->
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal-overlay">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold mb-4" id="modalTitle"></h3>
+            <p class="mb-6" id="modalMessage"></p>
+            <button id="modalClose" class="bg-gray-500 text-white p-2 rounded-md hover:bg-gray-600">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Dados em JSON local (simulando banco de dados)
+        const services = [
+            { id: 1, name: 'Corte de Cabelo Femenino', price: 'R$ 50,00', duration: '30 min', description: 'Visagista', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2740c077-38b0-40db-a46b-86d5e15b6164.png', professionals: ['Karina', 'Talita'] },
+            { id: 2, name: 'Corte de Cabelo Masculino', price: 'R$ 40,00', duration: '25 min', description: 'Visagista', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b00b9d7-799a-4949-aedd-fdf44df3674d.png', professionals: ['Carlos', 'João'] },
+            { id: 3, name: 'Manicure e Pedicure', price: 'R$ 70,00', duration: '60 min', description: 'Unhas perfeitas e relaxantes', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8080018c-e2df-4437-8ec0-7d0ef3294f48.png', professionals: ['Luma', 'Luisa'] },
+            { id: 4, name: 'Coloração Completa', price: 'R$ 120,00', duration: '90 min', description: 'Transforme seu visual com cores vibrantes', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b3319dba-3bd6-42bb-b363-916a2785edcd.png', professionals: ['Ana', 'Maria'] },
+            { id: 5, name: 'Hidratação Capilar', price: 'R$ 60,00', duration: '30 min', description: 'Cabelos saudáveis e brilhantes', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/97217398-116f-44ca-929f-24f2fb57d9b5.png', professionals: ['Carlos', 'João', 'Luisa'] },
+            { id: 6, name: 'Limpeza de Pele', price: 'R$ 80,00', duration: '45 min', description: 'Tratamento facial rejuvenescedor', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/23453429-adbb-4461-9d3e-6d93c482b53d.png', professionals: ['Maria', 'Luisa'] }
+        ];
+
+        const professionals = [
+            { name: 'Karina', specialties: 'Visagista', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8efa6ec6-fdac-4db4-9bcb-bacedc17adfb.png', bio: 'Especialista em cortes femininos e colorações.' },
+            { name: 'Talita', specialties: 'Visagista', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1797764c-7c4c-4524-a5b9-e628d2e56c3b.png', bio: 'Profissional experiente em cortes masculinos e hidratações.' },
+           
+            { name: 'Luma', specialties: 'Manicure e Pedicure', image: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ebf16443-42ed-41b8-9f33-6df8f7b56937.png', bio: 'Mestre em cuidados com unhas e pele.' },
+           
+        ];
+
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+
+        // Função para mostrar modal
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').classList.add('modal-show');
+        }
+
+        document.getElementById('modalClose').addEventListener('click', () => {
+            document.getElementById('modal').classList.remove('modal-show');
+        });
+
+        // Carregar serviços na lista
+        const servicesList = document.getElementById('servicesList');
+        const serviceSelect = document.getElementById('serviceSelect');
+
+        services.forEach(service => {
+            // Card para a grade
+            const card = document.createElement('div');
+            card.className = 'service-card bg-white rounded-lg shadow-md overflow-hidden';
+            card.innerHTML = `
+                <img src="${service.image}" alt="${service.name} - Serviço de beleza mostrando estilo ${service.description.toLowerCase()} em ambiente luxuoso" class="w-full h-48 object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/37e3f320-50c4-498f-8760-4529f8ba146d.png'">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2">${service.name}</h3>
+                    <p class="text-gray-600 mb-2">${service.description}</p>
+                    <p class="text-lg font-bold text-pink-500">${service.price}</p>
+                    <p class="text-sm">Duração: ${service.duration}</p>
+                </div>
+            `;
+            servicesList.appendChild(card);
+
+            // Opção no select
+            const option = document.createElement('option');
+            option.value = service.id;
+            option.textContent = `${service.name} - ${service.price}`;
+            serviceSelect.appendChild(option);
+        });
+
+        // Carregar profissionais na lista
+        const professionalsList = document.getElementById('professionalsList');
+
+        professionals.forEach(prof => {
+            const card = document.createElement('div');
+            card.className = 'service-card bg-white rounded-lg shadow-md overflow-hidden';
+            card.innerHTML = `
+                <img src="${prof.image}" alt="Retrato profissional de ${prof.name}, especialista em ${prof.specialties}, mostrando confiança e expertise em ambiente de salão" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/300x200/ccc/fff/png?text=Imagem+Indisponível'">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold mb-2">${prof.name}</h3>
+                    <p class="text-gray-600 mb-2">${prof.specialties}</p>
+                    <p class="mb-2">${prof.bio}</p>
+                </div>
+            `;
+            professionalsList.appendChild(card);
+        });
+
+        // Atualizar profissionais baseado no serviço selecionado
+        serviceSelect.addEventListener('change', () => {
+            const serviceId = serviceSelect.value;
+            const professionalSelect = document.getElementById('professionalSelect');
+            professionalSelect.innerHTML = '<option value="">Selecione um profissional</option>';
+            professionalSelect.disabled = false;
+
+            if (serviceId) {
+                const service = services.find(s => s.id == serviceId);
+                service.professionals.forEach(profName => {
+                    const prof = professionals.find(p => p.name === profName);
+                    const option = document.createElement('option');
+                    option.value = profName;
+                    option.textContent = `${prof.name} - ${prof.specialties}`;
+                    professionalSelect.appendChild(option);
+                });
+            } else {
+                professionalSelect.disabled = true;
+            }
+        });
+
+        // Carregar agendamentos
+        const appointmentsList = document.getElementById('appointmentsList');
+        function loadAppointments() {
+            appointmentsList.innerHTML = '';
+            appointments.forEach((app, index) => {
+                const service = services.find(s => s.id == app.serviceId);
+                const li = document.createElement('li');
+                li.className = 'flex justify-between items-center bg-gray-50 p-4 rounded-md';
+                li.innerHTML = `
+                    <div>
+                        <strong>${service.name}</strong>
+                        <p>Profissional: ${app.professional}</p>
+                        <p>Data: ${app.date} - Hora: ${app.time}</p>
+                        <p>Duração: ${service.duration}</p>
+                    </div>
+                    <button class="bg-red-500 text-white p-2 rounded-md hover:bg-red-600" onclick="cancelAppointment(${index})">Cancelar</button>
+                `;
+                appointmentsList.appendChild(li);
+            });
+        }
+        loadAppointments();
+
+        // Agendar
+        document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const serviceId = parseInt(document.getElementById('serviceSelect').value);
+            const professional = document.getElementById('professionalSelect').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+
+            if (!serviceId || !professional || !date || !time) {
+                showModal('Erro', 'Preencha todos os campos!');
+                return;
+            }
+
+            // Verificar conflito de horário (simples)
+            const now = new Date();
+            const appointmentDateTime = new Date(`${date}T${time}`);
+            if (appointmentDateTime <= now) {
+                showModal('Erro', 'Escolha uma data e hora no futuro!');
+                return;
+            }
+
+            const conflict = appointments.some(app => app.date === date && app.time === time && app.professional === professional);
+            if (conflict) {
+                showModal('Erro', 'Horário já ocupado para este profissional!');
+                return;
+            }
+
+            appointments.push({ serviceId, professional, date, time });
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            loadAppointments();
+            this.reset();
+            document.getElementById('professionalSelect').innerHTML = '<option value="">Selecione um profissional</option>';
+            document.getElementById('professionalSelect').disabled = true;
+            showModal('Sucesso', 'Agendamento realizado com sucesso!');
+        });
+
+        // Cancelar agendamento
+        function cancelAppointment(index) {
+            appointments.splice(index, 1);
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            loadAppointments();
+            showModal('Cancelado', 'Agendamento cancelado!');
+        }
+    </script>
+</body>
+</html>
+</content>
+</create_file>
